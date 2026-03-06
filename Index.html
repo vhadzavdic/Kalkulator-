@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emka kalkulator norme</title>
+
+<!-- Custom favicon / ikonica -->
+<link rel="icon" href="https://i.imgur.com/8QmLwQE.png" type="image/png">
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    max-width: 400px;
+    margin: 20px auto;
+    background: linear-gradient(to bottom, #4CAF50, #2E7D32);
+    color: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+h2 { text-align: center; margin-bottom: 20px; }
+input { width: 100%; padding: 10px; margin: 8px 0; border-radius: 6px; border: none; }
+button {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    background: #1B5E20;
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+button:hover { background: #2E7D32; }
+.rezultat {
+    background: rgba(0,0,0,0.4);
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 10px;
+    text-align: center;
+    font-size: 16px;
+}
+</style>
+</head>
+<body>
+
+<h2>Emka kalkulator norme</h2>
+
+<label>Norma po satu:</label>
+<input type="number" id="normaPoSatu" placeholder="npr. 94">
+
+<label>Broj sati:</label>
+<input type="number" id="satiRada" placeholder="npr. 7.75">
+
+<label>Urađeno komada:</label>
+<input type="number" id="komadi" placeholder="npr. 879">
+
+<button onclick="racunaj()">Izračunaj</button>
+
+<div class="rezultat" id="rezultat"></div>
+
+<script>
+function racunaj() {
+    let norma = parseFloat(document.getElementById('normaPoSatu').value);
+    let sati = parseFloat(document.getElementById('satiRada').value);
+    let komadi = parseFloat(document.getElementById('komadi').value);
+
+    if(isNaN(norma) || isNaN(sati) || isNaN(komadi)) {
+        document.getElementById('rezultat').innerHTML = "Molim unesite sve brojeve!";
+        return;
+    }
+
+    let komadaPoSatu = komadi / sati;
+    let procenat = (komadi / (norma * sati)) * 100;
+    let potrebnoZa100 = norma * sati - komadi;
+
+    document.getElementById('rezultat').innerHTML = 
+        `Komada po satu: <b>${komadaPoSatu.toFixed(2)}</b><br>` +
+        `Procenat norme: <b>${procenat.toFixed(2)}%</b><br>` +
+        `Komada do 100% norme: <b>${potrebnoZa100.toFixed(2)}</b>`;
+}
+</script>
+
+</body>
+</html>
